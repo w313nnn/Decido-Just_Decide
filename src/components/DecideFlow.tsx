@@ -12,9 +12,9 @@ interface Props {
 }
 const steps = ['Choose', 'Budget', 'Craving'];
 const choices: Record<FoodCategory, { id: FoodPreference; label: string }[]> = {
-  food: [{id:'anything',label:'Anything'}, {id:'spicy',label:'Spicy'}, {id:'soup',label:'Soup'}, {id:'rice',label:'Rice'}, {id:'noodles',label:'Noodles'}, {id:'light',label:'Something light'}],
-  drink: [{id:'anything',label:'Anything'}, {id:'refreshing',label:'Refreshing'}, {id:'comfort',label:'Coffee or tea'}, {id:'sweet',label:'Something sweet'}, {id:'light',label:'Something light'}],
-  dessert: [{id:'anything',label:'Anything'}, {id:'refreshing',label:'Something cold'}, {id:'soup',label:'Warm tong sui'}, {id:'sweet',label:'Something sweet'}, {id:'light',label:'Something light'}],
+  food: [{id:'anything',label:'Anything'}, {id:'spicy',label:'Spicy'}, {id:'soup',label:'Soup'}, {id:'rice',label:'Rice'}, {id:'noodles',label:'Noodles'}, {id:'light',label:'Something Light'}],
+  drink: [{id:'anything',label:'Anything'}, {id:'refreshing',label:'Refreshing'}, {id:'comfort',label:'Coffee or Tea'}, {id:'sweet',label:'Something Sweet'}, {id:'light',label:'Something Light'}],
+  dessert: [{id:'anything',label:'Anything'}, {id:'refreshing',label:'Something Cold'}, {id:'soup',label:'Warm Tong Sui'}, {id:'sweet',label:'Something Sweet'}, {id:'light',label:'Something Light'}],
 };
 export function DecideFlow({ onDecide, defaultBudgets, initialSelection }: Props) {
   const [step, setStep] = useState(1);
@@ -52,7 +52,7 @@ export function DecideFlow({ onDecide, defaultBudgets, initialSelection }: Props
   }
   return <div ref={root}>
     <div className="page-intro"><p className="eyebrow">UTAR Sungai Long · Prototype</p>
-      <h1>What should we have?</h1><p>Choose a few details. We’ll suggest something nearby.</p></div>
+      <h1>What Should We Have?</h1><p>Choose a few details. We’ll suggest something nearby.</p></div>
     <ol className="step-list" aria-label="Your progress">
       {steps.map((label, index) => <li key={label} aria-current={step === index + 1 ? 'step' : undefined}>
         <button type="button" disabled={index + 1 > step} onClick={() => move(index + 1)}>
@@ -67,7 +67,7 @@ export function DecideFlow({ onDecide, defaultBudgets, initialSelection }: Props
         else onDecide(category, Math.round(amount * 100) / 100, preference);
       }}>
         <p className="eyebrow" data-reveal>Step {step} of 3</p>
-        <h2 ref={heading} tabIndex={-1} data-reveal>{step === 1 ? 'What are you looking for?' : step === 2 ? 'What’s your budget?' : 'What do you feel like?'}</h2>
+        <h2 ref={heading} tabIndex={-1} data-reveal>{step === 1 ? 'What Are You Looking For?' : step === 2 ? 'What’s Your Budget?' : 'What Do You Feel Like?'}</h2>
         <p className="muted" data-reveal>{step === 1 ? 'Pick one to get started.' : step === 2 ? 'Your maximum for one item.' : 'Choose a craving, or leave it on Anything.'}</p>
         {step === 1 && <fieldset data-reveal><legend className="sr-only">Category</legend><div className="choice-grid three">
           {([{id:'food',label:'Food'}, {id:'drink',label:'Drink'}, {id:'dessert',label:'Dessert'}] as const).map(c =>
@@ -86,18 +86,18 @@ export function DecideFlow({ onDecide, defaultBudgets, initialSelection }: Props
           {choices[category].map(c => <label className={`choice compact ${preference === c.id ? 'selected' : ''}`} key={c.id}>
             <input type="radio" name="preference" checked={preference === c.id} onChange={() => setPreference(c.id)} value={c.id} />{c.label}
           </label>)}
-        </div><p className="summary">{category === 'food' ? 'Food' : category === 'drink' ? 'Drink' : 'Dessert'} · Up to RM{Number(budget).toFixed(2)}</p></fieldset>}
+        </div></fieldset>}
         {message && <p role="status" className="notice">{message}</p>}
         <div className="actions" data-reveal>
           {step > 1 && <button type="button" className="secondary" onClick={() => move(step - 1)}>Back</button>}
-          <button className="primary grow" type="submit">{step === 1 ? 'Next: set a budget' : step === 2 ? 'Next: pick a craving' : 'Find a suggestion'}</button>
+          <button className="primary grow" type="submit">{step === 1 ? 'Next: Set a Budget' : step === 2 ? 'Next: Pick a Craving' : 'Find a Suggestion'}</button>
         </div>
       </form>
     </AnimatedPanel>
-    {step === 1 && <details className="shortcut"><summary>Prefer to describe what you want?</summary>
+    {step === 1 && <details className="shortcut"><summary>Prefer to Describe What You Want?</summary>
       <label htmlFor="description">A short description</label><input id="description" value={description} maxLength={300} onChange={e => setDescription(e.target.value)} placeholder="For example: noodles under RM10" />
       <p className="small muted">This shortcut recognises simple words on your device. You can check and change the choices before continuing.</p>
-      <button type="button" disabled={!description.trim()} className="secondary" onClick={useDescription}>Fill in my choices</button>
+      <button type="button" disabled={!description.trim()} className="secondary" onClick={useDescription}>Fill In My Choices</button>
     </details>}
     <p className="small muted footnote">Suggestions use a sample local list, not your live location. Prices and dietary labels need checking with the shop.</p>
   </div>;

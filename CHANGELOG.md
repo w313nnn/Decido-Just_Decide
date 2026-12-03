@@ -6,6 +6,17 @@ Decido is currently a prototype. No historical release numbers or dates have bee
 
 ## [Unreleased]
 
+- Switch suggestions to a small directory backed by branch menus and published hours in Malaysia time. Unverified sample meals and the closed Sushi Mentai Bandar Sungai Long branch are excluded.
+- Refine motion for guided steps, suggestion artwork, confirmations and controls, with reduced-motion support.
+
+
+### Suggestion Cards and Dialogs
+
+- Made **Why This Pick** expandable and added Morphicons plus-to-minus transitions to it and **Before You Head Out**, with reduced-motion support.
+- Moved the number of remaining suggestions into **Show Another Option (n)**. Removed the separate count, the inspiration label and the category-and-budget recap.
+- Applied Title Case to headings and actions, and made the delivery-hours note smaller and italic.
+- Centered decision alerts and gave them the same orange-red border and styling as **Leave Guest Mode?**.
+
 ### Meal-specific artwork restored
 
 - Restored the previous colour-emoji artwork with its soft backdrop, dotted circle and sparkle, replacing the three fixed SVG drawings.

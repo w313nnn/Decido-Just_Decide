@@ -168,7 +168,6 @@ input.budget-input { font-size: 1.8rem; font-weight: 650; }
 [data-category=dessert] { --pick-tint: #ffe8df; --pick-border: #efcbbd; --pick-accent: #a04330; --pick-art: #f0b6a6; }
 .pick-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem; margin-bottom: .65rem; }
 .pick-back { display: inline-flex; align-items: center; gap: .45rem; color: #805945; font-size: .75rem; padding-inline: .15rem; }
-.pick-top-note { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; color: #805945; }
 .pick-card { border: 1px solid var(--pick-border); border-radius: 1.5rem; background: #fffefa; box-shadow: 0 8px 30px #74391c08; overflow: clip; }
 .pick-hero { padding: 1.25rem 1.25rem 0; background: var(--pick-tint); border-bottom: 1px solid var(--pick-border); }
 .pick-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -193,15 +192,20 @@ input.budget-input { font-size: 1.8rem; font-weight: 650; }
 .pick-budget > svg { color: #b96d38; }
 .pick-budget strong { color: #714633; font-weight: 600; margin-left: .15rem; }
 .pick-fit { font-size: .75rem; color: #92401e; background: #fff1df; border: 1px solid #f2d6b8; padding: .2rem .45rem; border-radius: 2rem; display: inline-flex; align-items: center; gap: .2rem; margin-left: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-.pick-reason { display: flex; align-items: flex-start; gap: .65rem; padding: .9rem; background: #fff2d7; border-radius: .85rem; margin-bottom: 1.1rem; border: 1px solid #f3dfb7; }
-.pick-reason-icon { display: flex; color: #a66c24; padding-top: .1rem; flex-shrink: 0; }
-.pick-reason h2, .pick-location h2 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: -.02em; color: #82501f; margin: 0 0 .25rem; }
+.pick-reason { background: #fff2d7; border-radius: .85rem; margin-bottom: 1.1rem; border: 1px solid #f3dfb7; }
+.pick-reason summary, .pick-location h2 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: -.02em; color: #82501f; }
+.pick-reason summary { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .55rem .9rem; cursor: pointer; border-radius: inherit; }
+.pick-reason summary::-webkit-details-marker { display: none; }
+.pick-disclosure-icon { margin-inline-start: auto; flex-shrink: 0; }
+.pick-reason-content { padding: 0 .9rem .8rem; }
+.pick-location h2 { margin: 0 0 .25rem; }
 .pick-reason p { font-size: .9rem; line-height: 1.5; color: #76532d; margin: 0; }
 .pick-recency { display: block; font-size: .75rem; color: #84633b; margin-top: .25rem; }
 .pick-location { display: flex; gap: .65rem; padding: .3rem 0 1.05rem; }
 .pick-location-icon { flex-shrink: 0; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; background: #ffe8dd; color: #a14e35; border-radius: .6rem; }
 .pick-location h2 { color: #94503c; }
 .pick-location p { font-size: .9rem; line-height: 1.45; font-weight: 500; color: #694b3e; margin: 0 0 .1rem; }
+.pick-location .pick-delivery-note { font-size: .75rem; font-style: italic; font-weight: 400; }
 .pick-map-link { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: .75rem; color: #9d472e; display: inline-flex; flex-wrap: wrap; gap: .3rem; align-items: center; min-height: 44px; text-decoration: none; }
 .pick-map-link:hover { text-decoration: underline; }
 .pick-actions { display: grid; gap: .55rem; }
@@ -209,11 +213,9 @@ input.budget-input { font-size: 1.8rem; font-weight: 650; }
 .pick-save svg, .pick-another svg { flex-shrink: 0; }
 .pick-another { color: #8a452c; border-color: #eed3be; background: #fffefa; }
 .pick-another:hover:not(:disabled) { background: #fff0df; border-color: #d6865e; }
-.pick-remaining { margin: .7rem 0 1rem; font-size: .75rem; color: #7b5d49; text-align: center; }
 .pick-details { border-top: 1px solid #f1e1cf; }
 .pick-details summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: .5rem; color: #7b5d49; padding: .75rem 0; min-height: 44px; font-size: .75rem; }
 .pick-details summary::-webkit-details-marker { display: none; }
-.pick-details[open] summary svg { transform: rotate(180deg); }
 .pick-details p { font-size: .75rem; color: #7b5d49; line-height: 1.6; margin-bottom: .5rem; }
 .saved-card { padding: 1.65rem 1.25rem 1rem; border-radius: 1.5rem; background: #fffefa; border: 1px solid #eed9c4; box-shadow: 0 8px 30px #74391c08; }
 .saved-heading { text-align: center; padding: .5rem 0 1.4rem; }
@@ -233,7 +235,6 @@ input.budget-input { font-size: 1.8rem; font-weight: 650; }
   .pick-title-row { gap: .5rem; }
   .pick-title-copy h1 { font-size: 1.8rem; }
   .pick-art { width: 64px; }
-  .pick-top-note { display: none; }
 }
 @media (min-width: 768px) {
   .pick-hero { padding: 1.6rem 1.8rem 0; }
@@ -339,3 +340,31 @@ input.budget-input { font-size: 1.8rem; font-weight: 650; }
 .meal-art.saved-art { font-size: 3.5rem; }
 .meal-art.history-art { font-size: 2.5rem; }
 @media (max-width: 360px) { .meal-art.pick-art { font-size: 64px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.primary, .secondary, .choice-button, .text-button, .nav-button):not(:disabled) {
+    transition: scale 150ms ease-out;
+  }
+  :is(.primary, .secondary, .choice-button, .text-button, .nav-button):not(:disabled):active {
+    scale: .98;
+  }
+  .confirm-dialog[open] {
+    animation: dialog-enter 180ms ease-out both;
+  }
+  @keyframes dialog-enter {
+    from { opacity: 0; transform: translateY(8px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+.decision-alert {
+  background: #fff5ed;
+  border: 1px solid var(--brand);
+  color: #812d19;
+  text-align: center;
+}
+.decision-alert h2 { color: #9a311b; margin-bottom: .55rem; }
+.decision-alert p { color: inherit; margin-bottom: 1rem; }
+.decision-alert .actions { justify-content: center; margin-top: 0; }
+.decision-alert .actions > button { flex: 1 1 7rem; }
+.decision-alert button { min-width: 7rem; min-height: 44px; }

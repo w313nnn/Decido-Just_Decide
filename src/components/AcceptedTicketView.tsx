@@ -24,7 +24,7 @@ export function AcceptedTicketView({ item, onDecideAnother, onViewHistory }: Acc
       <div className="saved-heading" data-reveal>
         <span className="saved-check"><Check size={26} aria-hidden="true" /></span>
         <p className="eyebrow">Saved to history</p>
-        <h1 tabIndex={-1} ref={title}>That’s decided.</h1>
+        <h1 tabIndex={-1} ref={title}>That’s Decided</h1>
         <p>One less thing to think about.</p>
       </div>
       <div className="saved-choice" data-category={item.category} data-reveal>
@@ -36,8 +36,8 @@ export function AcceptedTicketView({ item, onDecideAnother, onViewHistory }: Acc
         </div>
       </div>
       <div className="pick-actions" data-reveal>
-        <button type="button" className="primary pick-save" onClick={onDecideAnother}>Choose something else <ArrowRight size={17} aria-hidden="true" /></button>
-        <button type="button" className="secondary pick-another" onClick={onViewHistory}><History size={17} aria-hidden="true" /> View history</button>
+        <button type="button" className="primary pick-save" onClick={onDecideAnother}>Choose Something Else <ArrowRight size={17} aria-hidden="true" /></button>
+        <button type="button" className="secondary pick-another" onClick={onViewHistory}><History size={17} aria-hidden="true" /> View History</button>
       </div>
       <p className="saved-note">Saving a choice doesn’t place an order.</p>
     </AnimatedPanel>

@@ -10,14 +10,14 @@ interface ScoredCandidate {
   recencyNote?: string;
 }
 
-export function getRecommendation(request: RecommendationRequest): RecommendationResult | null {
+export function getRecommendation(request: RecommendationRequest, items: readonly FoodItem[] = SUNGAI_LONG_FOOD_DATABASE): RecommendationResult | null {
   const { category, budget, preference, campusId = 'utar-sungai-long', excludeItemIds = [] } = request;
   if (!Number.isFinite(budget) || budget < 1 || budget > 100) return null;
   const history = getHistory().filter(record => record.campusId === campusId);
   const preferences = getPreferences();
 
   // 1. Base Database filtering by Campus and Category
-  let pool = SUNGAI_LONG_FOOD_DATABASE.filter(
+  let pool = items.filter(
     (item) => item.campusId === campusId && item.category === category
   );
 
@@ -180,7 +180,7 @@ export function getRecommendation(request: RecommendationRequest): Recommendatio
     }
 
     // Proximity convenience bonus (close to campus)
-    if (item.walkingMinutesFromCampus <= 3) {
+    if (item.walkingMinutesFromCampus > 0 && item.walkingMinutesFromCampus <= 3) {
       score += 5;
     }
 
@@ -201,7 +201,7 @@ export function getRecommendation(request: RecommendationRequest): Recommendatio
       reason = `Hearty rice within your budget`;
     } else if (preferenceMatched && preference === 'light') {
       reason = `A lighter option within your budget`;
-    } else if (item.walkingMinutesFromCampus <= 2) {
+    } else if (item.walkingMinutesFromCampus > 0 && item.walkingMinutesFromCampus <= 2) {
       reason = `Within your budget; a short walk from campus`;
     } else {
       reason = `Within your budget`;

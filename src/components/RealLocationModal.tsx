@@ -20,7 +20,7 @@ export function RealLocationModal({ isOpen, onClose, item }: {isOpen:boolean;onC
     return ()=>{active=false;};
   },[item,library]);
   return <dialog ref={dialog} className="confirm-dialog map-dialog" aria-labelledby={id} onCancel={e=>{e.preventDefault();onClose();}}>
-    <div className="row-between"><h2 id={id}>Location preview</h2><button className="text-button" onClick={onClose} autoFocus>Close</button></div>
+    <div className="row-between"><h2 id={id}>Location Preview</h2><button className="text-button" onClick={onClose} autoFocus>Close</button></div>
     <p>{item.locationName}</p><p className="notice">This pin is an approximate area or a possible search match. Check the shop and route on Google Maps before going.</p>
     {place ? <><div className="map-canvas"><Map mapId="DEMO_MAP_ID" defaultCenter={place.location} defaultZoom={16} gestureHandling="cooperative" clickableIcons={false} style={{width:'100%',height:'100%'}}>
       <AdvancedMarker position={place.location} title="Approximate location" />
