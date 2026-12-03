@@ -17,6 +17,25 @@ My friends and I kept asking each other, “What should we eat?” We had differ
 3. Check the listed price and shop. Open **Why This Pick** for the reason, or select **Show Another Option** to see the next match.
 4. Select **Save This Choice** to keep it in **History**. **Spending** adds up the listed prices of your saved choices.
 
+<table>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/choose.jpg" width="240" alt="Decido mobile screen for choose a category"></td>
+    <td valign="middle"><strong>1. Choose a Category</strong><br>Pick Food, Drink, or Dessert to start.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/budget.jpg" width="240" alt="Decido mobile screen for set your budget"></td>
+    <td valign="middle"><strong>2. Set Your Budget</strong><br>Enter the most you want to spend on one item, or tap a preset.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/craving.jpg" width="240" alt="Decido mobile screen for pick a craving"></td>
+    <td valign="middle"><strong>3. Pick a Craving</strong><br>Choose what you feel like, or leave it on Anything. Tap Find a Suggestion to see a match.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/suggestion.jpg" width="240" alt="Decido mobile suggestion for Plain Wantan Noodles showing the listed price, shop hours, and save button"></td>
+    <td valign="middle"><strong>4. Review Your Suggestion</strong><br>Check the listed price and shop hours. Save the choice or ask for another match.</td>
+  </tr>
+</table>
+
 Decido is a student prototype for UTAR Sungai Long. The [campus directory](docs/CAMPUS-DIRECTORY.md) starts with six items from two branches. Suggestions depend on published delivery schedules and the current time in Malaysia. Check walk-in hours, prices and stock with the shop before heading out. I’d like to bring Decido to other campuses once the Sungai Long directory and decision flow work well.
 
 ## Phones, Tablets and Desktops
