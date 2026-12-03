@@ -23,12 +23,12 @@ export function Header({ activeTab, setActiveTab, campusName }: { activeTab: App
   }, []);
   const items = [{id:'decide',label:'Decide',icon:Utensils}, {id:'history',label:'History',icon:History}, {id:'stats',label:'Spending',icon:BarChart3}, {id:'settings',label:'Settings',icon:Sliders}] as const;
   return <><header className="app-header"><div className="header-inner">
-    <div className="brand-lockup"><button className="brand-button" onClick={() => setActiveTab('decide')} aria-label="Decido home"><img src="/brand/decido-logo.png" alt="Decido" width="130" height="45" /></button>
+    <div className="brand-lockup"><button className="brand-button" onClick={() => setActiveTab('decide')} aria-label="Decido Home"><img src="/brand/decido-logo.png" alt="Decido" width="130" height="45" /></button>
       <span className="campus-label">{campusName}</span></div>
-    <button className="text-button signout" aria-label={user?.isGuest ? 'Leave guest mode' : 'Sign out'} onClick={() => setConfirm(true)}><LogOut size={18} aria-hidden="true" /><span>{user?.isGuest ? 'Leave' : 'Sign out'}</span></button>
+    <button className="text-button signout" aria-label={user?.isGuest ? 'Leave Guest Mode' : 'Sign Out'} onClick={() => setConfirm(true)}><LogOut size={18} aria-hidden="true" /><span>{user?.isGuest ? 'Leave' : 'Sign Out'}</span></button>
   </div></header>
   <nav ref={nav} className="app-nav" aria-label="Main navigation">{items.map(item => <button key={item.id} aria-current={activeTab === item.id ? 'page' : undefined} onClick={() => setActiveTab(item.id)}>
     <item.icon size={18} aria-hidden="true" /><span>{item.label}</span></button>)}</nav>
-  <ConfirmDialog open={confirm} title={user?.isGuest ? 'Leave guest mode?' : 'Sign out?'} description={user?.isGuest ? 'Your guest history will stay in this browser.' : 'You can sign in again to see your saved history.'} confirmLabel={user?.isGuest ? 'Leave' : 'Sign out'} onCancel={() => setConfirm(false)} onConfirm={signOut} />
+  <ConfirmDialog open={confirm} alertStyle={user?.isGuest} title={user?.isGuest ? 'Leave Guest Mode?' : 'Sign Out?'} description={user?.isGuest ? 'Your guest history will stay in this browser.' : 'You can sign in again to see your saved history.'} confirmLabel={user?.isGuest ? 'Leave' : 'Sign Out'} onCancel={() => setConfirm(false)} onConfirm={signOut} />
   </>;
 }

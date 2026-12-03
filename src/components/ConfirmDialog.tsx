@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-export function ConfirmDialog({ open, title, description, confirmLabel, onCancel, onConfirm }: {
+export function ConfirmDialog({ open, title, description, confirmLabel, onCancel, onConfirm, alertStyle = false }: {
+  alertStyle?: boolean;
   open: boolean; title: string; description: string; confirmLabel: string;
   onCancel: () => void; onConfirm: () => void | Promise<void>;
 }) {
@@ -12,7 +13,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onCancel
     dialog.current?.showModal();
     return () => { dialog.current?.close(); previous?.focus(); };
   }, [open]);
-  return <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} className="confirm-dialog"
+  return <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} className={alertStyle ? "confirm-dialog decision-alert" : "confirm-dialog"}
     onCancel={e => {e.preventDefault();if (!busy) onCancel();}}>
     <h2 id={`${id}-title`}>{title}</h2><p id={`${id}-description`} className="muted">{description}</p>
     {error && <p className="notice" role="alert">{error}</p>}

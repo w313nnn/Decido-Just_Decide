@@ -6,6 +6,32 @@ Decido is currently a prototype. No historical release numbers or dates have bee
 
 ## [Unreleased]
 
+- Switch suggestions to a small directory backed by branch menus and published hours in Malaysia time. Unverified sample meals and the closed Sushi Mentai Bandar Sungai Long branch are excluded.
+- Refine motion for guided steps, suggestion artwork, confirmations and controls, with reduced-motion support.
+
+
+### Suggestion Cards and Dialogs
+
+- Made **Why This Pick** expandable and added Morphicons plus-to-minus transitions to it and **Before You Head Out**, with reduced-motion support.
+- Moved the number of remaining suggestions into **Show Another Option (n)**. Removed the separate count, the inspiration label and the category-and-budget recap.
+- Applied Title Case to headings and actions, and made the delivery-hours note smaller and italic.
+- Centered decision alerts and gave them the same orange-red border and styling as **Leave Guest Mode?**.
+
+### Meal-specific artwork restored
+
+- Restored the previous colour-emoji artwork with its soft backdrop, dotted circle and sparkle, replacing the three fixed SVG drawings.
+- Suggestions, saved choices and history now use each meal's own image value. Category tiles keep representative images in the same style.
+- Existing saved history works without a migration; missing images fall back to the category image.
+
+### Illustrations, loading and account setup
+
+- Added matching SVG illustrations to category choices, suggestions, accepted choices and history.
+- Added a welcome logo loader before guest/sign-in choices and a separate centred plate-and-cutlery overlay with a blurred backdrop inside the app.
+- Kept the warm logo-colour theme and removed the dark/light switch; loaders respect reduced-motion preferences.
+- Connected the preview to the dedicated Decido Firebase project and added Firestore deployment configuration and account-only history rules.
+- Kept guest history local to each browser. Google sign-in and cross-device history need end-to-end testing.
+- Documented the current private preview separately from the older public demo and clarified administrator access to synced data.
+
 ### Suggestion card design
 
 - Refined the palette around sampled logo orange, amber, coral and cream, replacing the green theme.

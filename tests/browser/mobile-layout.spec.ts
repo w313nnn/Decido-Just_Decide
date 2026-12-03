@@ -37,31 +37,31 @@ for (const screen of screens) {
     page.on('pageerror', e=>errors.push(e.message));
     await page.goto('/');
     await noOverflow(page);
-    await page.getByRole('button',{name:'Try Decido as a guest'}).click();
+    await page.getByRole('button',{name:'Try Decido as a Guest'}).click();
     await noOverflow(page);
     const nav=page.getByRole('navigation',{name:'Main navigation'});
     for (const button of await nav.getByRole('button').all()) {
       const box=await button.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);expect(box!.width).toBeGreaterThanOrEqual(44);
     }
-    await reachable(page,page.getByRole('button',{name:'Next: set a budget'}));
-    await page.getByRole('button',{name:'Next: set a budget'}).click();
+    await reachable(page,page.getByRole('button',{name:'Next: Set a Budget'}));
+    await page.getByRole('button',{name:'Next: Set a Budget'}).click();
     await noOverflow(page);
     expect(await page.getByLabel('Budget in RM',{exact:true}).evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
-    await reachable(page,page.getByRole('button',{name:'Next: pick a craving'}));
+    await reachable(page,page.getByRole('button',{name:'Next: Pick a Craving'}));
     if (screen.width===390) await page.screenshot({path:'../../outputs/decido-phone-budget.png'});
-    await page.getByRole('button',{name:'Next: pick a craving'}).click();
+    await page.getByRole('button',{name:'Next: Pick a Craving'}).click();
     await noOverflow(page);
-    await reachable(page,page.getByRole('button',{name:'Find a suggestion'}));
-    await page.getByRole('button',{name:'Find a suggestion'}).click();
+    await reachable(page,page.getByRole('button',{name:'Find a Suggestion'}));
+    await page.getByRole('button',{name:'Find a Suggestion'}).click();
     await noOverflow(page);
-    await reachable(page,page.getByRole('button',{name:'Save this choice'}));
-    await page.getByRole('button',{name:'Save this choice'}).click();
+    await reachable(page,page.getByRole('button',{name:'Save This Choice'}));
+    await page.getByRole('button',{name:'Save This Choice'}).click();
     await noOverflow(page);
     await nav.getByRole('button',{name:'History'}).click();
     await noOverflow(page);
-    await reachable(page,page.getByRole('button',{name:'Clear history',exact:true}));
-    await page.getByRole('button',{name:'Clear history',exact:true}).click();
+    await reachable(page,page.getByRole('button',{name:'Clear History',exact:true}));
+    await page.getByRole('button',{name:'Clear History',exact:true}).click();
     const dialog=page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     const box=await dialog.boundingBox();
@@ -71,7 +71,7 @@ for (const screen of screens) {
     await dialog.getByRole('button',{name:'Cancel'}).click();
     await nav.getByRole('button',{name:'Spending'}).click();await noOverflow(page);
     await nav.getByRole('button',{name:'Settings'}).click();await noOverflow(page);
-    await reachable(page,page.getByRole('button',{name:'Save budgets'}));
+    await reachable(page,page.getByRole('button',{name:'Save Budgets'}));
     await expect(page.getByLabel('Food budget (RM)',{exact:true})).toHaveCSS('font-size','16px');
     expect(errors).toEqual([]);
   });
@@ -83,22 +83,22 @@ test('large text reflows without horizontal scrolling', async ({page}) => {
   await page.goto('/');
   await page.addStyleTag({content:'html {font-size:200% !important;}'});
   await noOverflow(page);
-  await page.getByRole('button',{name:'Try Decido as a guest'}).click();
+  await page.getByRole('button',{name:'Try Decido as a Guest'}).click();
   await noOverflow(page);
-  await reachable(page,page.getByRole('button',{name:'Next: set a budget'}));
-  await page.getByRole('button',{name:'Next: set a budget'}).click();
+  await reachable(page,page.getByRole('button',{name:'Next: Set a Budget'}));
+  await page.getByRole('button',{name:'Next: Set a Budget'}).click();
   await noOverflow(page);
-  await reachable(page,page.getByRole('button',{name:'Next: pick a craving'}));
+  await reachable(page,page.getByRole('button',{name:'Next: Pick a Craving'}));
   await page.getByRole('navigation').getByRole('button',{name:'Settings'}).click();
   await noOverflow(page);
-  await reachable(page,page.getByRole('button',{name:'Save budgets'}));
+  await reachable(page,page.getByRole('button',{name:'Save Budgets'}));
 });
 
 test('navigation makes room for a simulated keyboard and recovers after it closes', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
-  await page.getByRole('button',{name:'Try Decido as a guest'}).click();
-  await page.getByRole('button',{name:'Next: set a budget'}).click();
+  await page.getByRole('button',{name:'Try Decido as a Guest'}).click();
+  await page.getByRole('button',{name:'Next: Set a Budget'}).click();
   const input = page.getByLabel('Budget in RM',{exact:true});
   await expect(input).toBeVisible();
   await input.focus();
@@ -119,12 +119,12 @@ test('navigation makes room for a simulated keyboard and recovers after it close
 test('reserved bottom space follows navigation height changes', async ({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
-  await page.getByRole('button',{name:'Try Decido as a guest'}).click();
+  await page.getByRole('button',{name:'Try Decido as a Guest'}).click();
   await page.locator('.app-nav').evaluate(el=>el.style.paddingBottom='44px');
   await expect.poll(async()=>page.evaluate(()=>{
     const nav=document.querySelector('.app-nav')!.getBoundingClientRect();
     const reserved=parseFloat(getComputedStyle(document.querySelector('.app-shell')!).paddingBottom);
     return reserved >= nav.height;
   })).toBe(true);
-  await reachable(page,page.getByRole('button',{name:'Next: set a budget'}));
+  await reachable(page,page.getByRole('button',{name:'Next: Set a Budget'}));
 });

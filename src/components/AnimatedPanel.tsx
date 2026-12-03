@@ -18,13 +18,16 @@ export function AnimatedPanel({ children, animationKey, scroll = false, classNam
       if (scroll) {
         const positions = targets.map(target => ({ target, below: target.getBoundingClientRect().top >= window.innerHeight }));
         positions.forEach(({ target, below }) => gsap.from(target, {
-          autoAlpha: 0, y: 10, duration: 0.25, ease: 'power2.out', clearProps: 'all',
+          autoAlpha: 0, y: 10, duration: 0.25, ease: 'power2.out', clearProps: 'opacity,visibility,transform',
           ...(below ? { scrollTrigger: { trigger: target, start: 'clamp(top 96%)', once: true } } : {}),
         }));
       } else {
-        gsap.timeline({ defaults: { duration: 0.24, ease: 'power2.out' } })
+        const accent = root.current?.querySelector('.pick-art, .saved-check');
+        const timeline = gsap.timeline({ defaults: { duration: 0.3, ease: 'power2.out' } })
           .addLabel('enter')
-          .from(targets, { autoAlpha: 0, y: 8, stagger: 0.035, clearProps: 'all' }, 'enter');
+          .from(targets, { opacity: 0, y: 10, stagger: { amount: 0.16 }, clearProps: 'opacity,transform' }, 'enter');
+        if (accent) timeline.from(accent, { opacity: 0, scale: 0.86, duration: 0.3,
+            ease: 'back.out(1.5)', clearProps: 'opacity,transform' }, 'enter+=0.08');
       }
     });
     return () => media.revert();
