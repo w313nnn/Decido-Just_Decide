@@ -17,24 +17,11 @@ My friends and I kept asking each other, “What should we eat?” We had differ
 3. Check the listed price and shop. Open **Why This Pick** for the reason, or select **Show Another Option** to see the next match.
 4. Select **Save This Choice** to keep it in **History**. **Spending** adds up the listed prices of your saved choices.
 
-<table>
-  <tr>
-    <td align="center"><strong>Set Your Budget</strong></td>
-    <td align="center"><strong>Review a Suggestion</strong></td>
-    <td align="center"><strong>View Saved Choices</strong></td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/screenshots/budget.png" width="240" alt="Decido on a phone showing the budget field and RM presets"></td>
-    <td valign="top"><img src="docs/screenshots/suggestion.png" width="240" alt="Phone view of a food suggestion with its listed price, shop and save button"></td>
-    <td valign="top"><img src="docs/screenshots/history.png" width="240" alt="Phone view of a saved meal in Decido History"></td>
-  </tr>
-</table>
-
 Decido is a student prototype for UTAR Sungai Long. The [campus directory](docs/CAMPUS-DIRECTORY.md) starts with six items from two branches. Suggestions depend on published delivery schedules and the current time in Malaysia. Check walk-in hours, prices and stock with the shop before heading out. I’d like to bring Decido to other campuses once the Sungai Long directory and decision flow work well.
 
 ## Phones, Tablets and Desktops
 
-The screenshots show the phone layout at 390 pixels wide. Decido also adapts to tablets and desktops, with a centred layout on wider screens and bottom navigation on smaller ones. The numbered steps and larger touch targets help on phones, where there’s less room to work.
+Decido adapts to phones, tablets, and desktops, with a centred layout on wider screens and bottom navigation on smaller ones. The numbered steps and larger touch targets help on phones, where there’s less room to work.
 
 ## Test Site
 
