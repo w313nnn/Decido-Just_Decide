@@ -10,19 +10,35 @@
 
 My friends and I kept asking each other, “What should we eat?” We had different budgets and cravings, and it took a while to agree on where to go. I started building Decido in Google AI Studio to see if a few simple choices could help us decide.
 
-## What You Can Try
+## How to Use Decido
 
-Decido is a student prototype for UTAR Sungai Long. Pick food, a drink or dessert, set the most you want to spend, then choose what you feel like. If a dish fits, Decido shows it with its listed price, shop and an explanation you can open with **Why This Pick**. Save the choice to History or ask for another.
+1. Select **Try Decido as a Guest** to start without an account. Use Google sign-in if you want to sync your saved choices.
+2. Pick **Food**, **Drink**, or **Dessert**. Set the most you want to spend in RM, then pick a craving and select **Find a Suggestion**.
+3. Check the listed price and shop. Open **Why This Pick** for the reason, or select **Show Another Option** to see the next match.
+4. Select **Save This Choice** to keep it in **History**. **Spending** adds up the listed prices of your saved choices.
 
-The [campus directory](docs/CAMPUS-DIRECTORY.md) starts with six items from two branches. Decido uses their published delivery schedules and Malaysia time to filter suggestions. Check walk-in hours, prices and stock with the shop before heading out. I’m testing the directory and decision flow at Sungai Long first and would like to bring it to other universities once it works well here.
+<table>
+  <tr>
+    <td align="center"><strong>Set Your Budget</strong></td>
+    <td align="center"><strong>Review a Suggestion</strong></td>
+    <td align="center"><strong>View Saved Choices</strong></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/budget.png" width="240" alt="Decido on a phone showing the budget field and RM presets"></td>
+    <td valign="top"><img src="docs/screenshots/suggestion.png" width="240" alt="Phone view of a food suggestion with its listed price, shop and save button"></td>
+    <td valign="top"><img src="docs/screenshots/history.png" width="240" alt="Phone view of a saved meal in Decido History"></td>
+  </tr>
+</table>
 
-## Designed for Phones
+Decido is a student prototype for UTAR Sungai Long. The [campus directory](docs/CAMPUS-DIRECTORY.md) starts with six items from two branches. Suggestions depend on published delivery schedules and the current time in Malaysia. Check walk-in hours, prices and stock with the shop before heading out. I’d like to bring Decido to other campuses once the Sungai Long directory and decision flow work well.
 
-The numbered steps, large touch targets and bottom navigation fit portrait and landscape screens. Text can wrap and grow with browser zoom, and the layout leaves room for notches and home indicators. On browsers that report keyboard changes through VisualViewport, the navigation moves out of the way while you type. The layout checks cover 12 viewport sizes from 320×480 to 1280×800, as well as enlarged text and a simulated keyboard.
+## Phones, Tablets and Desktops
+
+The screenshots show the phone layout at 390 pixels wide. Decido also adapts to tablets and desktops, with a centred layout on wider screens and bottom navigation on smaller ones. The numbered steps and larger touch targets help on phones, where there’s less room to work.
 
 ## Test Site
 
-Open the **[Decido private preview](https://decido-preview.fancyjade4.chatgpt.site)** with the ChatGPT account that owns it. Choose **Try Decido as a Guest** to try the decision flow without creating a Decido account. The [older public demo](https://decido-test.urbanrain4.chatgpt.site) is an earlier build. See the [testing guide](docs/TESTING.md) for phone checks and bug reports. I plan to move the frontend to Vercel after testing.
+Open the **[Decido private preview](https://decido-preview.fancyjade4.chatgpt.site)** with the ChatGPT account that owns it. Choose **Try Decido as a Guest** to try the decision flow without creating a Decido account. The [older public demo](https://decido-test.urbanrain4.chatgpt.site) is an earlier build. See the [testing guide](docs/TESTING.md) for phone checks and bug reports.
 
 ## Running the project
 
